@@ -7,5 +7,6 @@ license: "MIT"
 
 # Oriz Learning knowledge
 
-- [Architecture](architecture.md): routes, base path, build output, hosting and the shell.
+- [Architecture](architecture.md): repository location (`oriz-apps/apps/oriz-learning`), routes, base path,
+  build output, hosting and the shell.
 - [Decisions](decisions.md): what was migrated from oriz-ncert and oriz-quiz, AI rules, content and what is not done.

@@ -11,6 +11,14 @@ updated: 2026-12-11
 
 # Architecture
 
+## Repository location
+
+- `chirag127/oriz-learning` lives at `oriz-apps/apps/oriz-learning` (umbrella repo `chirag127/oriz-apps`,
+  workspace path `C:/ws/repos/own/public/oriz-apps/apps/oriz-learning`). Moved from
+  `C:/ws/repos/own/public/oriz-learning` on 2026-12-11.
+- Build, tests and CI use only paths inside this folder. Vendored kit tarballs in `vendor/` come from
+  `C:/ws/repos/own/public/oriz-kit/.tarballs`.
+
 ## Routes (all under `/learning`)
 
 | Route | What it does | Code |

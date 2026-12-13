@@ -5,6 +5,16 @@ ncert.nic.in, nothing re-hosted), SM-2 flashcards, timed mock tests, chapter exp
 short-answer checker, a study timer, a marks and CGPA calculator, a progress page with JSON backup, and
 an optional AI study helper. Read `okf/index.md` first.
 
+## Location
+
+- Repository `chirag127/oriz-learning`, checked out at `C:/ws/repos/own/public/oriz-apps/apps/oriz-learning`.
+- It is a Git submodule of the `chirag127/oriz-apps` umbrella (`apps/oriz-<name>/`), which is a submodule of
+  the `C:/ws` hub. It moved there from `C:/ws/repos/own/public/oriz-learning` on 2026-12-11.
+- Commit and push here first, then bump the pointer in `oriz-apps`.
+- The app is self-contained: no paths point outside this folder. Kit tarballs are built in
+  `C:/ws/repos/own/public/oriz-kit/.tarballs` (three folders up, then `oriz-kit/.tarballs`) and copied into
+  `vendor/` by hand.
+
 ## Stack
 
 - Next.js 16.5.1 App Router, `output: 'export'`, `basePath: '/learning'`, `trailingSlash: true`, webpack build.
