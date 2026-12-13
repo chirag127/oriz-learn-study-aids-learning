@@ -12,6 +12,10 @@ concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
+defaults:
+  run:
+    working-directory: site
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
