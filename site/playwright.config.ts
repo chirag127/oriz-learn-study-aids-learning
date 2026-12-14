@@ -19,7 +19,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'node scripts/serve-out.ts',
+    command: 'pnpm preview',
     url: 'http://127.0.0.1:4347/learning/',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

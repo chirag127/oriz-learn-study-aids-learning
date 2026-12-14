@@ -7,21 +7,16 @@ an optional AI study helper. Read `okf/index.md` first.
 
 ## Location
 
-- Repository `chirag127/oriz-learning`, checked out at `C:/ws/repos/own/public/oriz-apps/apps/oriz-learning`.
-- It is a Git submodule of the `chirag127/oriz-apps` umbrella (`apps/oriz-<name>/`), which is a submodule of
-  the `C:/ws` hub. It moved there from `C:/ws/repos/own/public/oriz-learning` on 2026-12-11.
-- Commit and push here first, then bump the pointer in `oriz-apps`.
-- The app is self-contained: no paths point outside this folder. Kit tarballs are built in
-  `C:/ws/repos/own/public/oriz-kit/.tarballs` (three folders up, then `oriz-kit/.tarballs`) and copied into
-  `vendor/` by hand.
+- Repository `chirag127/oriz-learn-study-aids-learning`, checked out at `C:/ws/repos/own/public/oriz-site/subs/oriz-learn/subs/oriz-learn-study-aids-learning`.
+- It is a Git submodule of `oriz-learn` (under `oriz-site`). Layout: `site/` is the Astro website, `subs/` holds child submodules (none).
+- Commit and push here first, then bump the pointer in the parent repo.
+- The site uses `file:` paths to `oriz-site/subs/oriz-kit` (four folders up from `site/`).
 
 ## Stack
 
-- Next.js 16.5.1 App Router, `output: 'export'`, `basePath: '/learning'`, `trailingSlash: true`, webpack build.
+- Astro 7 static site in `site/` (`base: /learning`, `trailingSlash: always`), React islands for the tools.
 - React 19, Tailwind 4, shadcn-style components, Lucide icons, system font, light and dark.
-- Shell from `@chirag127/layout` 0.2.1 (collapsible sidebar rail); AI from `@chirag127/oz-ai` 3.0.0 and
-  `@chirag127/ai-settings` 0.2.1. The oriz-kit tarballs (kit HEAD 4c246dd) are vendored in `vendor/`
-  (`file:` dependencies) until they are on npm. Delete `.next` before a build after a kit update.
+- Shell and design tokens from `oriz-kit` (`@chirag127/oriz-shell`, `@chirag127/oriz-design`, `file:` paths to `oriz-site/subs/oriz-kit`); AI from vendored `oz-ai` and `ai-settings` tarballs in `site/vendor/`.
 - Cloudflare Worker, static assets only (`wrangler.jsonc`, `assets.base_path` `/learning`, no `main`).
 - TypeScript strict, Biome, Vitest, Playwright with axe. pnpm 12, Node 22.14 or newer.
 
@@ -32,16 +27,15 @@ an optional AI study helper. Read `okf/index.md` first.
 | Type-check | `pnpm typecheck` | no output, exit 0 |
 | Lint | `pnpm lint` | `Checked N files in ...ms. No fixes applied.` |
 | Unit tests | `pnpm test` | `Test Files  N passed (N)` |
-| Build | `pnpm build` | `postbuild: N output files (limit 19000), N HTML pages, no unprefixed /_next/ URLs.` |
-| JS budget | `pnpm check:budget` | `Budget OK (limit 220 KB gzip per page, N pages)` |
+| Build | `pnpm build` | `30 page(s) built` |
 | E2E | `pnpm test:e2e` | `N passed` |
-| Preview | `pnpm preview` | serves `out/` at `http://127.0.0.1:4347/learning/` |
+| Preview | `pnpm preview` | serves `dist/` at `http://127.0.0.1:4347/learning/` |
 
-Run `pnpm build` before `pnpm check:budget` and `pnpm test:e2e`.
+Run `pnpm build` before `pnpm test:e2e`.
 
 ## Rules
 
-- Every page stays at or under 220 KB gzip first-load JS. AI code loads only with dynamic `import()`.
+- AI code loads only with dynamic `import()`.
 - Never re-host NCERT PDFs. Link to `https://ncert.nic.in/textbook/pdf/<code><NN>.pdf`.
 - Learning rules for children: the AI helper never uses Google Gemini (`lib/ai.ts`), uses at least the
   `no-log` privacy floor, AI screens show no ads, and study data stays in localStorage.

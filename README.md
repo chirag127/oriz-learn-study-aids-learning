@@ -6,19 +6,18 @@ a progress page, and an optional AI study helper. Study data stays in your brows
 
 ## Where this repo lives
 
-This repo is a Git submodule of the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella, at
-`apps/oriz-learning/`. Work and commit here, then bump the pointer in `oriz-apps`.
+This repo is a Git submodule of `oriz-learn`, inside the `oriz-site` tree. The website is in `site/`; child repos go in `subs/`.
 
 ## Commands
 
 ```sh
+cd site
 pnpm install
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm build          # static export to out/
-pnpm check:budget   # 220 KB gzip first-load JS per page
-pnpm test:e2e       # Playwright against out/ on port 4347
+pnpm build          # static Astro build to dist/
+pnpm test:e2e       # Playwright against dist/ on port 4347
 ```
 
 Agent notes are in `AGENTS.md`. Architecture and decisions are in `okf/`.

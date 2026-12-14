@@ -1,0 +1,18 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import { BOOKS, CATALOG_CHECKED_ON, CLASSES, booksForClass, classLabel, classSlug } from '../../lib/ncert/catalog';
+import { withBase } from '../../lib/seo';
+---
+<ToolPage slug="ncert">
+  <p class="text-sm text-muted-foreground">{BOOKS.length} textbooks. Chapter links checked against ncert.nic.in on {CATALOG_CHECKED_ON}.</p>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {CLASSES.map((n) => (
+      <li>
+        <a href={withBase(`/ncert/${classSlug(n)}/`)} class="block h-full rounded-xl p-4 ring-1 ring-foreground/10 hover:bg-muted/40">
+          <h2 class="font-semibold">{classLabel(n)}</h2>
+          <p class="text-sm text-muted-foreground">{booksForClass(n).map((b) => b.subject).join(', ')}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</ToolPage>

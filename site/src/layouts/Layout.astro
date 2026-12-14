@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import '../styles/globals.css';
+import { SITE, withBase } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: { label: string; href: string }[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, crumbs = [], jsonLd = [], noindex = false } = Astro.props;
+const nav = [
+  { label: 'NCERT', href: withBase('/ncert/') },
+  { label: 'Flashcards', href: withBase('/flashcards/') },
+  { label: 'Mock tests', href: withBase('/mock-tests/') },
+  { label: 'Explainers', href: withBase('/explainers/') },
+];
+const tools = [
+  { label: 'Short answer checker', href: withBase('/short-answer/') },
+  { label: 'AI study helper', href: withBase('/ai-tutor/') },
+  { label: 'Study timer', href: withBase('/timer/') },
+  { label: 'Marks and CGPA', href: withBase('/grades/') },
+  { label: 'Progress', href: withBase('/progress/') },
+];
+const fullTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
+---
+<BaseLayout title={fullTitle} description={description} siteName={SITE.name} siteUrl={SITE.origin} breadcrumbs={crumbs} jsonLd={jsonLd} noindex={noindex}>
+  <Fragment slot="head">
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
+  </Fragment>
+  <Header slot="header" name="Oriz" section="Learning" homeHref={withBase('/')} nav={nav} tools={tools} navLabel="Learning pages" allLabel="Learning home" />
+  <slot />
+  <Footer slot="footer" name="Oriz Learning" blurb="Free NCERT textbook links, flashcards, mock tests and study tools that run in your browser. Your progress stays on your device." sectionTitle="Learn" links={nav} toolsTitle="Study tools" tools={tools} more={[{ label: 'Privacy (Learning)', href: withBase('/privacy/') }, { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-learn-study-aids-learning' }]} credit="NCERT textbooks are copyright NCERT and open from ncert.nic.in." />
+</BaseLayout>

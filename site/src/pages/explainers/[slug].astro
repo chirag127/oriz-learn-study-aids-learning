@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { DECKS, getDeck } from '../../lib/content/decks';
+import { bookPageUrl, chapterPdfUrl, getBook } from '../../lib/ncert/catalog';
+import { absoluteUrl, withBase } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return DECKS.map((d) => ({ params: { slug: d.slug } }));
+}
+const deck = getDeck(Astro.params.slug as string)!;
+const book = getBook(deck.book);
+const hindi = book?.hindiCode ? getBook(book.hindiCode) : undefined;
+const path = `/explainers/${deck.slug}/`;
+const crumbs = [
+  { label: 'Learning', href: withBase('/') },
+  { label: 'Explainers', href: withBase('/explainers/') },
+  { label: deck.title, href: withBase(path) },
+];
+const learning = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: deck.title,
+  description: deck.summary,
+  url: absoluteUrl(path),
+  educationalLevel: `Class ${deck.classNum}`,
+  about: deck.subject,
+  isBasedOn: chapterPdfUrl(deck.book, deck.chapter),
+  inLanguage: 'en-IN',
+  isAccessibleForFree: true,
+};
+---
+<Layout title={`${deck.title}: Class ${deck.classNum} ${deck.subject} explainer`} description={deck.summary} crumbs={crumbs} jsonLd={[learning]}>
+  <article class="max-w-3xl">
+    <p class="text-sm text-muted-foreground">Class {deck.classNum} {deck.subject}, Chapter {deck.chapter}</p>
+    <h1 class="text-3xl font-bold tracking-tight">{deck.title}</h1>
+    <p class="mt-2 text-muted-foreground">{deck.summary}</p>
+    <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      <a class="underline underline-offset-4" href={chapterPdfUrl(deck.book, deck.chapter)} target="_blank" rel="noopener">Read the chapter PDF (English, ncert.nic.in)</a>
+      {hindi && <a class="underline underline-offset-4" href={chapterPdfUrl(hindi.code, deck.chapter)} target="_blank" rel="noopener">हिंदी माध्यम अध्याय (Hindi-medium PDF)</a>}
+      {book && <a class="underline underline-offset-4" href={bookPageUrl(book)} target="_blank" rel="noopener">Whole book</a>}
+    </p>
+    <div class="mt-8 space-y-6">
+      {deck.explainer.map((s) => (
+        <section><h2 class="text-xl font-semibold">{s.heading}</h2><p class="mt-2 leading-7">{s.text}</p></section>
+      ))}
+    </div>
+    <section class="mt-10 rounded-xl border p-4">
+      <h2 class="text-lg font-semibold">Practise this chapter</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <li><a class="underline underline-offset-4" href={withBase('/flashcards/')}>{deck.cards.length} flashcards</a></li>
+        <li><a class="underline underline-offset-4" href={withBase('/mock-tests/')}>{deck.mcqs.length} mock test questions</a></li>
+        <li><a class="underline underline-offset-4" href={withBase('/short-answer/')}>{deck.shortQuestions.length} short-answer questions</a></li>
+      </ul>
+      <p class="mt-3 text-xs text-muted-foreground">Study notes written for revision. The NCERT textbook is the final authority.</p>
+    </section>
+  </article>
+</Layout>
