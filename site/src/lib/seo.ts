@@ -1,6 +1,6 @@
-// SEO helpers for Oriz Learning (basePath: /learning on https://oriz.in).
+// SEO helpers for Oriz Learning (basePath: /learn on https://oriz.in).
 
-export const BASE_PATH = '/learning';
+export const BASE_PATH = '/learn';
 
 export const SITE = {
   name: 'Oriz Learning',
@@ -27,7 +27,7 @@ export interface FaqItem {
   readonly answer: string;
 }
 
-/** Joins the site origin and /learning basePath with a route path. */
+/** Joins the site origin and /learn basePath with a route path. */
 export function absoluteUrl(pathname: string): string {
   const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
   const fullPath =
@@ -35,7 +35,7 @@ export function absoluteUrl(pathname: string): string {
   return new URL(fullPath, SITE.origin).href;
 }
 
-/** Prefixes a route path with the /learning base path for hrefs. */
+/** Prefixes a route path with the /learn base path for hrefs. */
 export function withBase(pathname: string): string {
   const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
   return `${BASE_PATH}${clean}`;

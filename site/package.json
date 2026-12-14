@@ -2,7 +2,7 @@
   "name": "oriz-learning",
   "version": "0.1.0",
   "private": true,
-  "description": "Free browser-only NCERT textbook directory, spaced-repetition flashcards, timed mock tests, chapter explainers, and study progress tracker on oriz.in/learning.",
+  "description": "Free browser-only NCERT textbook directory, spaced-repetition flashcards, timed mock tests, chapter explainers, and study progress tracker on oriz.in/learn.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.28.0",

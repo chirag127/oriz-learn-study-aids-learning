@@ -20,7 +20,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm preview',
-    url: 'http://127.0.0.1:4347/learning/',
+    url: 'http://127.0.0.1:4347/learn/',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

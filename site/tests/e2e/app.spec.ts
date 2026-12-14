@@ -4,29 +4,29 @@ import { expect, type Page, test } from '@playwright/test';
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const TOOL_ROUTES = [
-  '/learning/ncert/',
-  '/learning/flashcards/',
-  '/learning/mock-tests/',
-  '/learning/explainers/',
-  '/learning/short-answer/',
-  '/learning/ai-tutor/',
-  '/learning/timer/',
-  '/learning/grades/',
-  '/learning/progress/',
+  '/learn/ncert/',
+  '/learn/flashcards/',
+  '/learn/mock-tests/',
+  '/learn/explainers/',
+  '/learn/short-answer/',
+  '/learn/ai-tutor/',
+  '/learn/timer/',
+  '/learn/grades/',
+  '/learn/progress/',
 ] as const;
 
-const CLASS_ROUTES = Array.from({ length: 12 }, (_, i) => `/learning/ncert/class-${i + 1}/`);
+const CLASS_ROUTES = Array.from({ length: 12 }, (_, i) => `/learn/ncert/class-${i + 1}/`);
 
 const EXPLAINER_ROUTES = [
-  '/learning/explainers/class-10-science-chemical-reactions/',
-  '/learning/explainers/class-10-science-acids-bases-salts/',
-  '/learning/explainers/class-10-science-electricity/',
-  '/learning/explainers/class-10-maths-real-numbers/',
-  '/learning/explainers/class-10-maths-arithmetic-progressions/',
-  '/learning/explainers/class-12-physics-electric-charges-and-fields/',
+  '/learn/explainers/class-10-science-chemical-reactions/',
+  '/learn/explainers/class-10-science-acids-bases-salts/',
+  '/learn/explainers/class-10-science-electricity/',
+  '/learn/explainers/class-10-maths-real-numbers/',
+  '/learn/explainers/class-10-maths-arithmetic-progressions/',
+  '/learn/explainers/class-12-physics-electric-charges-and-fields/',
 ];
 
-const ALL_ROUTES = ['/learning/', ...TOOL_ROUTES, ...CLASS_ROUTES, ...EXPLAINER_ROUTES, '/learning/privacy/'];
+const ALL_ROUTES = ['/learn/', ...TOOL_ROUTES, ...CLASS_ROUTES, ...EXPLAINER_ROUTES, '/learn/privacy/'];
 
 async function expectNoSeriousViolations(page: Page): Promise<void> {
   const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
@@ -66,7 +66,7 @@ for (const route of ALL_ROUTES) {
 
 test('smoke: unknown route renders 404 page cleanly', async ({ page }) => {
   const errors = trackErrors(page);
-  const response = await page.goto('/learning/does-not-exist/');
+  const response = await page.goto('/learn/does-not-exist/');
   expect(response?.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('Page not found');
   await expectNoSeriousViolations(page);
@@ -74,16 +74,16 @@ test('smoke: unknown route renders 404 page cleanly', async ({ page }) => {
 });
 
 test('flow: flashcards reveal and grade, mock test scores, rubric checks', async ({ page }) => {
-  await page.goto('/learning/flashcards/');
+  await page.goto('/learn/flashcards/');
   await page.getByRole('button', { name: /Show answer/ }).click();
   await page.getByRole('button', { name: 'Good' }).click();
 
-  await page.goto('/learning/mock-tests/');
+  await page.goto('/learn/mock-tests/');
   await page.getByRole('button', { name: 'Start test' }).click();
   await page.getByRole('button', { name: 'Submit test' }).click();
   await expect(page.getByTestId('score')).toContainText('Score:');
 
-  await page.goto('/learning/short-answer/');
+  await page.goto('/learn/short-answer/');
   await page
     .getByLabel('Your answer')
     .fill('Cleaning removes the carbonate layer so magnesium burns in oxygen.');

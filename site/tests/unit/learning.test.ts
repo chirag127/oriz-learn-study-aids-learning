@@ -179,11 +179,11 @@ describe('study storage and SEO', () => {
     expect(() => fromExport('{}')).toThrow();
   });
 
-  it('includes /learning in canonical and JSON-LD URLs', () => {
-    expect(absoluteUrl('/')).toBe('https://oriz.in/learning/');
-    expect(absoluteUrl('/ncert/')).toBe('https://oriz.in/learning/ncert/');
+  it('includes /learn in canonical and JSON-LD URLs', () => {
+    expect(absoluteUrl('/')).toBe('https://oriz.in/learn/');
+    expect(absoluteUrl('/ncert/')).toBe('https://oriz.in/learn/ncert/');
     expect(buildWebAppJsonLd({ name: 'T', description: 'D', pathname: '/timer/' }).url).toBe(
-      'https://oriz.in/learning/timer/',
+      'https://oriz.in/learn/timer/',
     );
     expect(buildBreadcrumbJsonLd([{ label: 'Home', href: '/' }])).toHaveProperty('itemListElement');
     expect(

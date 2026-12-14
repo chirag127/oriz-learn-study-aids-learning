@@ -4,7 +4,7 @@
   "compatibility_date": "2026-12-10",
   "assets": {
     "directory": "./dist",
-    "base_path": "/learning",
+    "base_path": "/learn",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
