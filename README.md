@@ -24,4 +24,4 @@ Agent notes are in `AGENTS.md`. Architecture and decisions are in `okf/`.
 
 ## License
 
-MIT
+AGPL-3.0-or-later

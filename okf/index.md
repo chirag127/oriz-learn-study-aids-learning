@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz Learning knowledge
 description: Architecture, data sources and decisions for the oriz-learning static app at oriz.in/learning.
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz Learning knowledge
