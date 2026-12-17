@@ -24,8 +24,8 @@
   "dependencies": {
     "@astrojs/react": "7.1.9",
     "@chirag127/ai-settings": "file:./vendor/chirag127-ai-settings-0.2.1.tgz",
-    "@chirag127/oriz-design": "file:../../../../oriz-kit/packages/oriz-design",
-    "@chirag127/oriz-shell": "file:../../../../oriz-kit/packages/oriz-shell",
+    "@chirag127/oriz-design": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.1",

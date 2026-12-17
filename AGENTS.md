@@ -10,13 +10,13 @@ an optional AI study helper. Read `okf/index.md` first.
 - Repository `chirag127/oriz-learn-study-aids-learning`, checked out at `C:/ws/repos/own/public/oriz-site/subs/oriz-learn/subs/oriz-learn-study-aids-learning`.
 - It is a Git submodule of `oriz-learn` (under `oriz-site`). Layout: `site/` is the Astro website, `subs/` holds child submodules (none).
 - Commit and push here first, then bump the pointer in the parent repo.
-- The site uses `file:` paths to `oriz-site/subs/oriz-kit` (four folders up from `site/`).
+- The site uses `file:` paths to `oriz-site/subs/oriz-misc/subs/oriz-kit` (four folders up from `site/`).
 
 ## Stack
 
 - Astro 7 static site in `site/` (`base: /learning`, `trailingSlash: always`), React islands for the tools.
 - React 19, Tailwind 4, shadcn-style components, Lucide icons, system font, light and dark.
-- Shell and design tokens from `oriz-kit` (`@chirag127/oriz-shell`, `@chirag127/oriz-design`, `file:` paths to `oriz-site/subs/oriz-kit`); AI from vendored `oz-ai` and `ai-settings` tarballs in `site/vendor/`.
+- Shell and design tokens from `oriz-kit` (`@chirag127/oriz-shell`, `@chirag127/oriz-design`, `file:` paths to `oriz-site/subs/oriz-misc/subs/oriz-kit`); AI from vendored `oz-ai` and `ai-settings` tarballs in `site/vendor/`.
 - Cloudflare Worker, static assets only (`wrangler.jsonc`, `assets.base_path` `/learning`, no `main`).
 - TypeScript strict, Biome, Vitest, Playwright with axe. pnpm 12, Node 22.14 or newer.
 
