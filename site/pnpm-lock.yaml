@@ -738,9 +738,12 @@ packages:
     resolution: {directory: ../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell, type: directory}
     peerDependencies:
       astro: ^7.5.1
-      lucide-react: ^1.90.0
+      lucide-react: ^1.89.0
       react: ^19.3.0
       react-dom: ^19.3.0
+    peerDependenciesMeta:
+      astro:
+        optional: true
 
   '@chirag127/oz-ai@file:vendor/chirag127-oz-ai-3.0.0.tgz':
     resolution: {integrity: sha512-0/h4lFpgY67t7RtKrrNAn7/tgWzM/Xa8DW1ZTs60lTWBVXhyA86E6+twcIOKtrV4npKMCMlpcNt0+g7JOK61fw==, tarball: file:vendor/chirag127-oz-ai-3.0.0.tgz}
@@ -5075,7 +5078,6 @@ snapshots:
   '@chirag127/oriz-shell@file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(astro@7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(lucide-react@1.90.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      astro: 7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
       cmdk: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5084,6 +5086,8 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       tailwind-merge: 3.7.3
+    optionalDependencies:
+      astro: 7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@date-fns/tz'
       - '@types/react'
